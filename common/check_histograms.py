@@ -1,0 +1,75 @@
+"""Compare histograms an agent produced with the AGC reference histograms.
+
+This wraps validate_histograms.py from the pinned agc_cms_with_llms submodule,
+so every sprint uses the same comparison as the AGC itself.
+It adds two things: a choice of which histograms to compare, and a one-line JSON
+verdict at the end, which an agent can read back.
+
+Examples
+--------
+Sprint 1, one histogram from one file:
+    python common/check_histograms.py --histos histograms.root --files-per-sample 1 --only 4j1b_ttbar
+
+Sprint 2, the full set from two files per sample:
+    python common/check_histograms.py --histos histograms.root --files-per-sample 2
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import uproot
+
+REPO = Path(__file__).resolve().parents[1]
+AGC = REPO / "external" / "agc_cms_with_llms" / "cms_original_agc"
+sys.path.insert(0, str(AGC))
+
+from validate_histograms import as_dict, validate  # noqa: E402  (from the submodule)
+
+
+def reference_path(files_per_sample: str) -> Path:
+    path = AGC / "reference" / f"histos_{files_per_sample}_file_per_process.json"
+    if not path.exists():
+        available = sorted(p.name for p in (AGC / "reference").glob("histos_*.json"))
+        sys.exit(f"No reference for {files_per_sample} files per sample. Available: {available}")
+    return path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--histos", required=True, help="ROOT file written by the analysis")
+    parser.add_argument("--files-per-sample", required=True, help="N_FILES_MAX_PER_SAMPLE of the run: 1, 2, 5, 10, 20, 50, 100, 200 or all")
+    parser.add_argument("--only", nargs="*", help="compare only these histogram names")
+    parser.add_argument("--verbose", action="store_true")
+    args = parser.parse_args()
+
+    with open(reference_path(args.files_per_sample)) as f:
+        reference = json.load(f)
+    if args.only:
+        missing = [name for name in args.only if name not in reference]
+        if missing:
+            sys.exit(f"Not in the reference: {missing}")
+        reference = {name: reference[name] for name in args.only}
+
+    with uproot.open(args.histos) as f:
+        histos = as_dict(f)
+
+    errors = validate(histos=histos, reference=reference, verbose=args.verbose)
+    for name, messages in errors.items():
+        print(name, *messages, sep="\n\t")
+
+    verdict = {
+        "passed": not errors,
+        "compared": len(reference),
+        "failed": sorted(errors),
+        "reference": f"histos_{args.files_per_sample}_file_per_process.json",
+    }
+    print("CHECK " + json.dumps(verdict))
+    return 0 if not errors else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

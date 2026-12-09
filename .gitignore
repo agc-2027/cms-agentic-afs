@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.mcp.json
+sprint-5-batch/jobs/logs/*
+!sprint-5-batch/jobs/logs/.gitkeep
+sprint-5-batch/jobs/out*/*
+!sprint-5-batch/jobs/out*/.gitkeep

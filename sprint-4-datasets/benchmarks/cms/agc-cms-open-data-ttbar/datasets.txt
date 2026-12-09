@@ -1,0 +1,11 @@
+TT_TuneCUETP8M1_13TeV-powheg-pythia8	# ttbar nominal, CMS Open Data record 19980, 19981
+TT_TuneCUETP8M1_13TeV-powheg-scaledown-pythia8	# ttbar scaledown, CMS Open Data record 19983
+TT_TuneCUETP8M1_13TeV-powheg-scaleup-pythia8	# ttbar scaleup, CMS Open Data record 19985
+TT_TuneCUETP8M1_13TeV-amcatnlo-pythia8	# ttbar ME_var, CMS Open Data record 19978
+TT_TuneEE5C_13TeV-powheg-herwigpp	# ttbar PS_var, CMS Open Data record 19999
+ST_s-channel_4f_InclusiveDecays_13TeV-amcatnlo-pythia8	# single_top_s_chan nominal, CMS Open Data record 19394
+ST_t-channel_antitop_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1	# single_top_t_chan nominal, CMS Open Data record 19406
+ST_t-channel_top_4f_inclusiveDecays_13TeV-powhegV2-madspin-pythia8_TuneCUETP8M1	# single_top_t_chan nominal, CMS Open Data record 19408
+ST_tW_antitop_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1	# single_top_tW nominal
+ST_tW_top_5f_inclusiveDecays_13TeV-powheg-pythia8_TuneCUETP8M1	# single_top_tW nominal
+WJetsToLNu_TuneCUETP8M1_13TeV-amcatnloFXFX-pythia8	# wjets nominal, CMS Open Data record 20547, 20548

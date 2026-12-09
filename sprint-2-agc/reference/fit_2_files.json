@@ -1,0 +1,7 @@
+{
+  "description": "ttbar_norm from cms_original_agc with N_FILES_MAX_PER_SAMPLE=2, USE_DASK=True, USE_SERVICEX=False, USE_INFERENCE=False",
+  "poi_val": null,
+  "poi_err": null,
+  "recorded_by": null,
+  "agc_cms_with_llms_commit": "0cba4a6"
+}

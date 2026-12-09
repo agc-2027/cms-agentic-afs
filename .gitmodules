@@ -1,0 +1,3 @@
+[submodule "external/agc_cms_with_llms"]
+	path = external/agc_cms_with_llms
+	url = https://github.com/oshadura/agc_cms_with_llms

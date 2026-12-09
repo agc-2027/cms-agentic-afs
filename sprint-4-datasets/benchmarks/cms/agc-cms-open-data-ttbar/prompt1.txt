@@ -1,0 +1,2 @@
+A measurement of the top quark pair production cross section in the single-lepton channel (exactly one electron or muon, at least four jets, at least one b-tagged jet), using CMS proton-proton collisions at 13 TeV from 2015 (25 ns bunch spacing, 76X reprocessing).
+I need the simulated samples: the nominal ttbar sample; alternative ttbar samples for the matrix-element generator, the parton shower, and the renormalisation and factorisation scale up and down; single top in the s-channel, t-channel (top and antitop) and tW (top and antitop); and W+jets with a leptonic W decay.

@@ -1,0 +1,1 @@
+ttbar lepton+jets with 2015 CMS open data at 13 TeV. Nominal ttbar plus generator, shower and scale variations, single top (all three channels) and W+jets backgrounds.

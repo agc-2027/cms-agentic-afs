@@ -1,0 +1,15 @@
+# Sprint 5: the sprint 1 histogram as a batch job.
+# Universe, image and requirements for coffea-casa still to confirm with UNL.
+executable              = run.sh
+arguments               = --input root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_9999.root
+transfer_input_files    = ../../sprint-1-notebook/reference/ht_4j1b.py
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+transfer_output_files   = histograms.root, ht_4j1b.png, summary.json
+transfer_output_remaps  = "histograms.root = out-broken/histograms.root; ht_4j1b.png = out-broken/ht_4j1b.png; summary.json = out-broken/summary.json"
+output                  = logs/broken.$(ClusterId).out
+error                   = logs/broken.$(ClusterId).err
+log                     = logs/broken.$(ClusterId).log
+request_cpus            = 1
+request_memory          = 2 GB
+queue
