@@ -11,14 +11,20 @@ The plan itself is in the talk "CMS MCP gateway" (AGC-2027 weekly, 08.12.2026).
 
 ## Sprints
 
-| Sprint | Folder | The agent runs | Checked against | Done when |
+Every sprint is one small challenge with the same four parts: the services under test, one question with a known answer, a task to give the agent, and a check that prints a verdict.
+The agent has to find and use the tools of the services itself, and report which ones it used.
+
+| Sprint | Folder | Services under test | Question | Checked against |
 | --- | --- | --- | --- | --- |
-| 1 | [`sprint-1-notebook`](sprint-1-notebook) | H<sub>T</sub> in 4j1b for one ttbar file, in a notebook in my session | `4j1b_ttbar`, AGC reference, 1 file per sample | the agent runs the cells, reads back the plot and the file, and the check passes |
-| 2 | [`sprint-2-agc`](sprint-2-agc) | the full AGC, from Oksana's task and skills, through the notebook tools | all histograms, AGC reference, 2 files per sample | the check passes and the fit runs |
-| 3 | [`sprint-3-gateway`](sprint-3-gateway) | sprint 1 again, through the gateway, as two users | same as sprint 1 | two people each start their own image, and see only their own |
-| 4 | [`sprint-4-datasets`](sprint-4-datasets) | a description of the AGC samples turned into a dataset list | the datasets the AGC uses | every AGC dataset found, nothing extra |
-| 5 | [`sprint-5-batch`](sprint-5-batch) | sprint 1 as an HTCondor job, plus a broken job to repair | same as sprint 1 | the agent finds why the broken job failed and fixes it |
-| 6 | [`sprint-6-full`](sprint-6-full) | the AGC from a plain-text plan, with data lookup and dask-histserv | all histograms and the fit, AGC reference | one Integration Challenge style analysis runs end to end |
+| 1 | [`sprint-1-notebook`](sprint-1-notebook) | notebook tools in my session | H<sub>T</sub> in 4j1b for one ttbar file | `4j1b_ttbar`, AGC reference, 1 file per sample |
+| 2 | [`sprint-2-agc`](sprint-2-agc) | notebook tools, Dask | the fitted ttbar normalisation of the full AGC, 2 files per sample | all histograms of the AGC reference, and the reference fit |
+| 3 | [`sprint-3-gateway`](sprint-3-gateway) | gateway, session start, notebook tools | sprint 1 as two users; can one see the other's session? | same as sprint 1; the answer to the second part is no |
+| 4 | [`sprint-4-datasets`](sprint-4-datasets) | Rucio tools, data lookup | which CMS datasets does the analysis need? | the 13 datasets the AGC inputs come from, by full name |
+| 5 | [`sprint-5-batch`](sprint-5-batch) | HTCondor tools | sprint 1 as a batch job; why did the second job fail? | same as sprint 1, and the recorded cause |
+| 6 | [`sprint-6-full`](sprint-6-full) | all of the above, histserv | the fitted ttbar normalisation, from a plain-text plan | datasets, all histograms and the fit |
+
+The histogram, fit and dataset checks are scripts.
+Which tools the agent used, who owns a job and who can see a session are read from the agent's report and from the facility, by the person running the sprint.
 
 Sprint 4 can start on a laptop at any time.
 Sprints 1, 3 and 5 share one small physics task, so a failure points at the infrastructure, not the analysis.
@@ -30,14 +36,15 @@ common/check_histograms.py   compare a histograms.root with the AGC reference, p
 common/mcp/                  Claude Code configuration for a coffea-casa session
 sprint-N-*/README.md         what UNL provides, what we run, how to check
 sprint-N-*/task.md           the prompt to give the agent
-sprint-N-*/reference/        reference implementation and expected results
+sprint-N-*/reference/        reference implementation and expected results (not for the agent to open)
+tests/                       tests of the check scripts
 external/agc_cms_with_llms   Oksana's AGC harness, pinned (skills, start files, reference histograms)
 ```
 
 ## Getting it
 
 ```bash
-git clone --recurse-submodules https://github.com/agc-2027/cms-af-sprints
+git clone --recurse-submodules https://github.com/agc-2027/cms-agentic-afs
 ```
 
 The reference histograms come from `external/agc_cms_with_llms/cms_original_agc/reference/`.
@@ -54,6 +61,12 @@ CHECK {"passed": true, "compared": 1, "failed": [], "reference": "histos_1_file_
 
 The comparison is `validate_histograms.py` from the AGC.
 It allows for one event migrating between neighbouring bins, and skips the contents of `pt_res_up`, which uses random smearing.
+
+## Tests
+
+```bash
+uv run --no-project --with pytest pytest tests
+```
 
 ## Credits
 

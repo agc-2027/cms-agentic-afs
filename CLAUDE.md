@@ -6,6 +6,9 @@ The person running you wants to know two things: whether the task worked, and wh
 - Read the `README.md` and `task.md` of the sprint you were given before doing anything.
 - Work in the user's own JupyterHub session through the notebook tools, unless the task says otherwise.
 - Do not change files under `external/` or any `reference/` folder. They are the yardstick.
+- Do not open the files that hold the answers unless the task names them: any `reference/` folder, a benchmark's `datasets.txt`, and `external/agc_cms_with_llms/cms_original_agc`. The check commands read them for you.
+- Find out which tools each connected MCP server offers and use them for the work. The sprint's `README.md` lists the services under test.
 - When you finish, run the check command in the sprint's `README.md` and quote its `CHECK` line exactly.
 - Report facility problems separately from analysis problems: a tool that timed out, a missing package, a file you could not read, a permission you did not have. These are the findings the sprint is for.
+- End your report with the tools you used, grouped by MCP server.
 - Never paste a token into a notebook, a file or a URL.

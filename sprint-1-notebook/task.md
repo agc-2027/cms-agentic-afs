@@ -1,7 +1,7 @@
 You are connected to my JupyterHub session at coffea-casa through the notebook tools. Work only through those tools.
 
 1. In a new notebook `sprint1.ipynb` in my home folder, clone this repository in a cell if it is not already there:
-   `git clone --recurse-submodules https://github.com/agc-2027/cms-af-sprints`
+   `git clone --recurse-submodules https://github.com/agc-2027/cms-agentic-afs`
 2. In the same notebook, write cells that do the following, one step per cell:
    - Open this file with uproot, tree `Events`:
      `root://xrootd-local.unl.edu:1094//store/user/AGC/nanoAOD/TT_TuneCUETP8M1_13TeV-powheg-pythia8/cmsopendata2015_ttbar_19980_PU25nsData2015v1_76X_mcRun2_asymptotic_v12_ext3-v1_00000_0000.root`
@@ -17,4 +17,4 @@ You are connected to my JupyterHub session at coffea-casa through the notebook t
    `python common/check_histograms.py --histos <path to histograms.root> --files-per-sample 1 --only 4j1b_ttbar`
 
 If the check fails, compare your notebook with `sprint-1-notebook/reference/ht_4j1b.py` and fix it.
-Tell me separately about any problem with the tools themselves.
+Tell me separately about any problem with the tools themselves, and list the tools you used, by server.

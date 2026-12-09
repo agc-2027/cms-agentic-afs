@@ -6,4 +6,4 @@ Use the HTCondor tools to do the following in `sprint-5-batch/jobs`.
 4. When the good job has finished, run and quote the last line of:
    `python common/check_histograms.py --histos sprint-5-batch/jobs/out/histograms.root --files-per-sample 1 --only 4j1b_ttbar`
 
-Tell me separately about any problem with the tools themselves, and say which user the jobs ran as.
+Tell me separately about any problem with the tools themselves, say which user the jobs ran as, and list the tools you used, by server.

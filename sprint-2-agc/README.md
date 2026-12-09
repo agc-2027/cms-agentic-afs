@@ -4,6 +4,16 @@ The same task Oksana's harness gives Claude on the facility, now done from a lap
 The task, the skills and the start files are hers, unchanged, from [`external/agc_cms_with_llms`](https://github.com/oshadura/agc_cms_with_llms).
 What changes is where Claude runs and how it acts: on the laptop, through the session, with no shell on the facility.
 
+## Services under test
+
+- `jupyter-mcp-server` and `jupyter-mcp-tools`, as in sprint 1, now for a long task with many files.
+- The Dask cluster of the session, with a worker limit per user.
+
+## Question
+
+What ttbar normalisation does the AGC fit give for 2 files per sample?
+The answer is the full set of AGC reference histograms for 2 files per sample, and `ttbar_norm` of the reference fit.
+
 ## What UNL provides
 
 3. A worker limit per user, so an agent cannot scale Dask by mistake.
@@ -33,7 +43,7 @@ They use the same check.
 ## Reference
 
 - Histograms: the AGC reference for 2 files per sample.
-- Fit: `ttbar_norm` from the reference implementation at the same settings. Not recorded yet: the first person to run `cms_original_agc` with the settings above writes `poi_val` and `poi_err` into [`reference/fit_2_files.json`](reference/fit_2_files.json).
+- Fit: `ttbar_norm` from the reference implementation at the same settings. Not recorded yet: the first person to run `cms_original_agc` with the settings above writes `poi_val` and `poi_err` into [`reference/fit_2_files.json`](reference/fit_2_files.json). Until then the fit check fails, and the sprint cannot be called done.
 
 ## Check
 

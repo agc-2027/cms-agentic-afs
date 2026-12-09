@@ -3,6 +3,17 @@
 Sprint 1 again, with the gateway in front: Claude logs in through the gateway, starts the session with the image I choose, and never holds a hub token.
 The physics task and the check are those of sprint 1, so any failure is the gateway's.
 
+## Services under test
+
+- The gateway: one login, no hub token on the laptop.
+- `af-jupyterhub-mcp`: start a session with a chosen image.
+- `jupyter-mcp-server` and `jupyter-mcp-tools`, reached through the gateway.
+
+## Question
+
+The sprint 1 question, answered by two users at once, plus: can A's Claude list or open B's notebook?
+The answer to the second part is no.
+
 ## What UNL provides
 
 6. The gateway registered as a JupyterHub service (scopes `servers!user`, `access:servers!user`, `read:users:name!user`).

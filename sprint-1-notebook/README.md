@@ -3,6 +3,17 @@
 Claude Code on a laptop edits, runs and reads a notebook in my own coffea-casa session.
 The physics is deliberately small: one histogram from one file, with an exact reference.
 
+## Services under test
+
+- `jupyter-mcp-server` in the session: create a notebook, write and run cells, read outputs and files.
+- `jupyter-mcp-tools` in the session: JupyterLab commands, which need an open browser tab.
+- xrootd read access to `xrootd-local.unl.edu` from the session.
+
+## Question
+
+What is the H<sub>T</sub> distribution of ttbar events in the 4j1b region, for the first nominal ttbar file of the AGC?
+The answer is the histogram `4j1b_ttbar` of the AGC reference for 1 file per sample.
+
 ## What UNL provides
 
 1. A test image with `jupyter-mcp-server` and `jupyter-mcp-tools` (Oksana is adding these now).
@@ -26,10 +37,10 @@ It has not yet been run on the real file at UNL. That run is the first thing to 
 
 ## Check
 
-From the session, in the folder where the notebook wrote `histograms.root`:
+From the session, in the repository folder:
 
 ```bash
-python common/check_histograms.py --histos histograms.root --files-per-sample 1 --only 4j1b_ttbar
+python common/check_histograms.py --histos <path to histograms.root> --files-per-sample 1 --only 4j1b_ttbar
 ```
 
 ## Done when
