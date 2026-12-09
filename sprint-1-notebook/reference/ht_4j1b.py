@@ -38,6 +38,7 @@ NEVTS_TOTAL = 1334428  # nevts of that file in nanoaod_inputs.json
 XSEC = 396.87 + 332.97  # pb, ttbar in utils/file_input.py
 LUMI = 3378  # /pb
 B_TAG_THRESHOLD = 0.5
+EVENTS_PER_STEP = 200_000
 TIGHT_LEPTON_VETO_BIT = 2  # Jet_jetId bit used by coffea's isTightLeptonVeto
 
 BRANCHES = [
@@ -75,7 +76,7 @@ def main() -> None:
     h = hist.Hist.new.Reg(25, 50, 550, name="observable", label="observable [GeV]").Weight()
 
     n_read = n_selected = 0
-    for ev in uproot.iterate(f"{args.input}:Events", BRANCHES, step_size="100 MB"):
+    for ev in uproot.iterate(f"{args.input}:Events", BRANCHES, step_size=EVENTS_PER_STEP):
         ht = select_4j1b(ev)
         h.fill(observable=ht, weight=np.full(len(ht), weight))
         n_read += len(ev)
