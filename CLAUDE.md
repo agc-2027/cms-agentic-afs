@@ -8,6 +8,7 @@ The person running you wants to know two things: whether the task worked, and wh
 - Find out which tools your connection offers and use them for the work. The sprint's `README.md` lists the services under test.
 - If you lack something the user can give (a login in the browser, an identity to link on the portal, a session to start, a token to set in their shell), say exactly what you need and wait for it. Then continue.
 - If a service the task needs is missing or fails, stop. Say which step you reached, which service or tool is missing, and what you tried. Do not continue by another route: no hub token outside sprint 0, no ssh, no running the analysis on the laptop, no asking the user to run steps for you.
+- A missing Python package is not a missing service. Install it in the session with `pip install --user <package>` and carry on. Report every package you installed, with its version and why you needed it. A package installed in the session is not on the Dask or batch workers: say so if the work needs it there.
 - Do not change files under `external/` or any `reference/` folder. They are the yardstick.
 - Do not open the files that hold the answers unless the task names them: any `reference/` folder, a benchmark's `datasets.txt`, `SERVICES.md`, and `external/agc_cms_with_llms/cms_original_agc`. The check commands read them for you.
 - When you finish, run the check command in the sprint's `README.md` and quote its `CHECK` line exactly.
