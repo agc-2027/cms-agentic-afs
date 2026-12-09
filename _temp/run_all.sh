@@ -5,6 +5,7 @@
 # Everything goes to _temp/output/report.txt. Send that file back.
 # Quick steps come first. The last two are slow (batch jobs, a 2-files-per-sample AGC run);
 # skip them with: SKIP_SLOW=1 bash _temp/run_all.sh
+# Ctrl-C stops the run and keeps what the report has so far.
 set -u
 cd "$(dirname "$0")/.."
 if [ ! -f external/agc_cms_with_llms/cms_original_agc/validate_histograms.py ]; then
@@ -23,10 +24,29 @@ step() {  # step <time limit> <command...>
     {
         echo
         echo "================ $* (limit $limit)"
-        timeout "$limit" "$@" 2>&1
-        echo "---------------- exit code $?"
     } >> "$REPORT"
+    # In the background, so that Ctrl-C reaches this script at once instead of after the step.
+    timeout "$limit" "$@" >> "$REPORT" 2>&1 &
+    STEP_PID=$!
+    wait "$STEP_PID"
+    echo "---------------- exit code $?" >> "$REPORT"
+    STEP_PID=
 }
+
+stop() {
+    echo
+    echo "interrupted, stopping the running step"
+    if [ -n "$STEP_PID" ]; then
+        # timeout leads its own process group, so this ends the step and everything it started
+        kill -TERM -- "-$STEP_PID" 2>/dev/null
+        kill -TERM "$STEP_PID" 2>/dev/null
+    fi
+    echo "---------------- interrupted by the user" >> "$REPORT"
+    echo "partial report: $REPORT"
+    exit 130
+}
+STEP_PID=
+trap stop INT TERM
 
 step 2m  python _temp/01_environment.py
 step 5m  python _temp/02_packages.py
