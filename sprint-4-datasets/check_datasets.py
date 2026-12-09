@@ -1,7 +1,7 @@
 """Score a list of datasets found by an agent against a benchmark's datasets.txt.
 
-Entries are compared by CMS primary dataset name, the first part of /PRIMARY/PROCESSED/TIER,
-so a MiniAOD name found in Rucio or DAS matches the NanoAOD folder the AGC reads.
+Entries are compared by full CMS dataset name, /PRIMARY/PROCESSED/TIER,
+so the same sample from another campaign or data tier does not match.
 Lines may carry a comment after '#'.
 """
 
@@ -13,17 +13,17 @@ import sys
 from pathlib import Path
 
 
-def primary(name: str) -> str:
-    return name.split("#")[0].strip().strip("/").split("/")[0]
+def dataset(line: str) -> str:
+    return line.split("#")[0].strip()
 
 
 def read(path: Path) -> set[str]:
-    return {primary(line) for line in path.read_text().splitlines() if primary(line)}
+    return {dataset(line) for line in path.read_text().splitlines() if dataset(line)}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--found", required=True, help="text file, one dataset per line")
+    parser.add_argument("--found", required=True, help="text file, one full dataset name per line")
     parser.add_argument("--benchmark", default=str(Path(__file__).parent / "benchmarks/cms/agc-cms-open-data-ttbar"))
     args = parser.parse_args()
 

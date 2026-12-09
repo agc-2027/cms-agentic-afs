@@ -17,6 +17,7 @@ Sprint 2, the full set from two files per sample:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -25,9 +26,17 @@ import uproot
 
 REPO = Path(__file__).resolve().parents[1]
 AGC = REPO / "external" / "agc_cms_with_llms" / "cms_original_agc"
-sys.path.insert(0, str(AGC))
 
-from validate_histograms import as_dict, validate  # noqa: E402  (from the submodule)
+
+def load_validator():
+    """Load validate_histograms.py from the submodule, which is a script and not a package."""
+    path = AGC / "validate_histograms.py"
+    if not path.exists():
+        sys.exit(f"{path} not found. Run: git submodule update --init")
+    spec = importlib.util.spec_from_file_location("validate_histograms", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def reference_path(files_per_sample: str) -> Path:
@@ -46,6 +55,7 @@ def main() -> int:
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
+    validator = load_validator()
     with open(reference_path(args.files_per_sample)) as f:
         reference = json.load(f)
     if args.only:
@@ -55,9 +65,9 @@ def main() -> int:
         reference = {name: reference[name] for name in args.only}
 
     with uproot.open(args.histos) as f:
-        histos = as_dict(f)
+        histos = validator.as_dict(f)
 
-    errors = validate(histos=histos, reference=reference, verbose=args.verbose)
+    errors = validator.validate(histos=histos, reference=reference, verbose=args.verbose)
     for name, messages in errors.items():
         print(name, *messages, sep="\n\t")
 

@@ -25,12 +25,9 @@ from pathlib import Path
 
 import awkward as ak
 import hist
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
-import uproot  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
+import uproot
 
 # First file of ttbar / nominal in nanoaod_inputs.json, read over xrootd as on coffea-casa
 FILE = (
