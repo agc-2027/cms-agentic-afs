@@ -1,4 +1,5 @@
-Use the Rucio tools (and the data lookup, if connected) to find the CMS datasets this analysis needs. Do not use any list of datasets or files you find in this or other repositories.
+Use the Rucio tools (and the data lookup, if connected) to find the CMS datasets this analysis needs.
+If a tool you need for a step does not exist or fails, stop at that step. Tell me which step it is, which service is missing and what you tried. Do not reach the facility any other way. Do not use any list of datasets or files you find in this or other repositories.
 
 <paste one of benchmarks/cms/agc-cms-open-data-ttbar/prompt*.txt here>
 

@@ -25,13 +25,12 @@ step() {  # step <time limit> <command...>
 
 step 2m  python _temp/01_environment.py
 step 5m  python _temp/02_packages.py
-step 2m  bash   _temp/03_mcp_in_session.sh
-step 5m  python _temp/04_xrootd.py
-step 20m bash   _temp/05_sprint1_reference.sh
-step 10m python _temp/06_dask.py
-step 2m  bash   _temp/07_tools_present.sh
+step 5m  python _temp/03_xrootd.py
+step 20m bash   _temp/04_sprint1_reference.sh
+step 10m python _temp/05_dask.py
+step 2m  bash   _temp/06_tools_present.sh
 if [ "${SKIP_SLOW:-0}" != "1" ]; then
-    step 20m bash _temp/08_htcondor_jobs.sh
-    step 90m bash _temp/09_agc_reference_run.sh
+    step 20m bash _temp/07_htcondor_jobs.sh
+    step 90m bash _temp/08_agc_reference_run.sh
 fi
 echo "done: $REPORT"

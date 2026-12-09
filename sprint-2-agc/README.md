@@ -1,11 +1,11 @@
 # Sprint 2: the AGC, built from my laptop
 
-Claude on a laptop implements the full AGC ttbar analysis in my session, through the notebook tools, with no shell on the facility.
+Claude on a laptop implements the full AGC ttbar analysis in my session at coffea.casa, through the notebook tools of the gateway, with no shell on the facility.
 The task, the skills and the start files come unchanged from [`external/agc_cms_with_llms`](https://github.com/oshadura/agc_cms_with_llms).
 
 ## Services under test
 
-- `jupyter-mcp-server` and `jupyter-mcp-tools`, as in sprint 1, now for a long task with many files.
+- Session control and notebook tools on the gateway, as in sprint 1, now for a long task with many files.
 - The Dask cluster of the session, with a worker limit per user.
 
 ## Question
@@ -13,17 +13,16 @@ The task, the skills and the start files come unchanged from [`external/agc_cms_
 What ttbar normalisation does the AGC fit give for 2 files per sample?
 The answer is the full set of AGC reference histograms for 2 files per sample, and `ttbar_norm` of the reference fit.
 
-## What UNL provides
+## What the facility must provide
 
-3. A worker limit per user, so an agent cannot scale Dask by mistake.
-4. xgboost in the session and worker images (not needed for the first run).
-5. ServiceX transforms for the AGC inputs (can wait).
-
-Sprint 1 must work first.
+- Everything sprint 1 needs.
+- A worker limit per user, so an agent cannot scale Dask by mistake.
+- xgboost in the session and worker images (not needed for the first run).
+- ServiceX transforms for the AGC inputs (can wait).
 
 ## What we run
 
-1. Connect Claude Code to the session: [`common/mcp`](../common/mcp).
+1. Connect Claude Code to the gateway: [`common/mcp`](../common/mcp).
 2. Start `claude` from this folder, so it finds the skills in [`.claude/skills`](.claude/skills):
    - the five AGC skills (dataset retrieval, coffea processing, corrections and systematics, plotting, cabinetry), linked from the submodule,
    - [`remote-notebook`](.claude/skills/remote-notebook/SKILL.md): how to work through the notebook tools instead of a shell.

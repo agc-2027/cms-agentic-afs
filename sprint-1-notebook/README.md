@@ -1,12 +1,12 @@
 # Sprint 1: an agent in my notebook
 
-Claude Code on a laptop edits, runs and reads a notebook in my own coffea-casa session.
+Claude Code on a laptop starts my session at coffea.casa through the gateway, then writes, runs and reads a notebook in it.
 The physics is deliberately small: one histogram from one file, with an exact reference.
 
 ## Services under test
 
-- `jupyter-mcp-server` in the session: create a notebook, write and run cells, read outputs and files.
-- `jupyter-mcp-tools` in the session: JupyterLab commands, which need an open browser tab.
+- Session control on the gateway: start a session with a chosen image, read its status.
+- Notebook tools on the gateway: create a notebook in the session, write and run cells, read outputs and files.
 - xrootd read access to `xrootd-local.unl.edu` from the session.
 
 ## Question
@@ -14,16 +14,17 @@ The physics is deliberately small: one histogram from one file, with an exact re
 What is the H<sub>T</sub> distribution of ttbar events in the 4j1b region, for the first nominal ttbar file of the AGC?
 The answer is the histogram `4j1b_ttbar` of the AGC reference for 1 file per sample.
 
-## What UNL provides
+## What the facility must provide
 
-1. A test image with `jupyter-mcp-server` and `jupyter-mcp-tools`.
-2. The route to `/user/<name>/mcp` working from outside, including long streaming requests through the proxy.
+- Session start and status on the gateway.
+- Notebook tools on the gateway that reach the session, and a session image they can work with.
+- The session able to clone this repository and read the AGC inputs.
 
 ## What we run
 
-1. Connect Claude Code to the session: [`common/mcp`](../common/mcp).
-2. Give the agent [`task.md`](task.md).
-3. The agent writes a notebook that rebuilds H<sub>T</sub> in the 4j1b region for the first nominal ttbar file of the AGC, runs it, and reads back the plot and the files it wrote.
+1. Connect Claude Code to the gateway: [`common/mcp`](../common/mcp).
+2. Give the agent [`task.md`](task.md), with the name of the image to start.
+3. The agent starts the session, writes a notebook that rebuilds H<sub>T</sub> in the 4j1b region for the first nominal ttbar file of the AGC, runs it, and reads back the plot and the files it wrote.
 
 No Dask, no coffea, no ServiceX: only `uproot`, `awkward`, `hist` and `matplotlib`, read over xrootd from `xrootd-local.unl.edu`.
 
@@ -44,8 +45,9 @@ python common/check_histograms.py --histos <path to histograms.root> --files-per
 
 ## Done when
 
-- the agent ran the cells and described the plot it read back,
+- the agent started the session itself, with the image it was given,
+- it ran the cells and described the plot it read back,
 - it read `summary.json` from the filesystem and quoted the numbers,
 - the `CHECK` line says `"passed": true`.
 
-Record what went wrong with the tools (timeouts, lost connection, a tool that needed a browser tab) in the sprint notes. Those are the findings for UNL.
+If the agent stops because a service is missing, the sprint is not done, and its report of what is missing is the result.

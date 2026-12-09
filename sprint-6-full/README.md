@@ -15,10 +15,11 @@ The plan describes the AGC, so the reference histograms and fit of sprint 2 stil
 What ttbar normalisation does the analysis in the plan give, for N files per sample?
 The answer has three parts: the datasets of sprint 4, the AGC reference histograms for N files per sample, and `ttbar_norm` of the reference fit.
 
-## What UNL provides
+## What the facility must provide
 
-15. histserv reachable from the workers.
-16. Resources for one full-size run.
+- Everything sprints 1, 2, 4 and 5 need.
+- histserv reachable from the workers.
+- Resources for one full-size run.
 
 ## What we run
 

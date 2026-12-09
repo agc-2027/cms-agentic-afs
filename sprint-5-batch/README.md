@@ -1,11 +1,11 @@
 # Sprint 5: batch jobs without a notebook
 
-The sprint 1 script runs as an HTCondor job submitted by the agent through the HTCondor MCP server.
+The sprint 1 script runs as an HTCondor job at coffea.casa, submitted by the agent through the batch tools of the gateway.
 A second job is broken on purpose. The agent must find out why and fix it.
 
 ## Services under test
 
-- The HTCondor MCP server (golang-htcondor): submit, watch, read logs, resubmit.
+- Batch tools on the gateway: submit, watch, read logs, resubmit.
 - An HTCondor identity and a job quota per user.
 
 ## Question
@@ -13,13 +13,12 @@ A second job is broken on purpose. The agent must find out why and fix it.
 Why did the second job fail?
 The answer is in [`reference/broken_job.md`](reference/broken_job.md), which the agent is told not to open.
 
-## What UNL provides
+## What the facility must provide
 
-12. An HTCondor identity per user.
-13. The HTCondor MCP server (golang-htcondor) behind the gateway.
-14. Job quotas per user.
-
-Until item 12 is settled, the same jobs can be submitted from a notebook cell with `condor_submit`, which tests everything except the MCP server.
+- An HTCondor identity per user.
+- Batch tools behind the gateway that submit and manage jobs, not only read the queue.
+- A way to read job logs and outputs.
+- Job quotas per user.
 
 ## What we run
 

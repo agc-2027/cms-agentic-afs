@@ -1,4 +1,5 @@
-Use the HTCondor tools to do the following in `sprint-5-batch/jobs`.
+Use the batch tools of the gateway to do the following in `sprint-5-batch/jobs` of this repository in my home folder at coffea.casa.
+If a tool you need for a step does not exist or fails, stop at that step. Tell me which step it is, which service is missing and what you tried. Do not reach the facility any other way.
 
 1. Submit `good.sub` and `broken.sub`.
 2. Watch both until they finish or fail.

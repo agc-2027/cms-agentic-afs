@@ -2,6 +2,8 @@
 
 Measure the normalisation of top quark pair production relative to the prediction, in CMS proton-proton collisions at 13 TeV from 2015 (integrated luminosity 3378 /pb).
 
+Work only through the tools of the facility gateway. If a tool you need for a step does not exist or fails, stop at that step. Tell me which step it is, which service is missing and what you tried. Do not reach the facility any other way.
+
 ## Samples
 
 Simulation only: nominal ttbar; ttbar with another matrix-element generator, another parton shower, and scale up and down; single top in the s-channel, t-channel (top and antitop) and tW (top and antitop); W+jets with a leptonic W decay.

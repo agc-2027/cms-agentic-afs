@@ -1,12 +1,13 @@
 ---
 name: remote-notebook
-description: How to develop and run analysis code in a remote JupyterHub session (coffea-casa) through the jupyter-mcp-server notebook tools, when you have no shell on the facility. Use with the AGC skills whenever the task says to work through the notebook tools.
+description: How to develop and run analysis code in a remote JupyterHub session (coffea-casa) through the notebook tools of the facility's MCP gateway, when you have no shell on the facility. Use with the AGC skills whenever the task says to work through the notebook tools.
 ---
 
 # Working through the notebook tools
 
 You run on the user's laptop. The analysis runs in the user's JupyterHub session at the facility.
-Everything you do there goes through the notebook tools: list and open notebooks, insert, edit and run cells, read their outputs.
+Everything you do there goes through the notebook tools of the gateway: list and open notebooks, insert, edit and run cells, read their outputs.
+If the gateway has no such tools, stop and say so. Do not look for another way in.
 The local filesystem of the laptop is not the session's filesystem.
 
 ## Files

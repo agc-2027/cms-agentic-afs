@@ -13,11 +13,10 @@ The answer is known: the samples the AGC reads.
 Which CMS datasets does this analysis need?
 The answer is the 13 MiniAOD datasets of the 2015 CMS Open Data release that the AGC inputs were converted from.
 
-## What UNL provides
+## What the facility must provide
 
-9. `rucio-mcp` behind the gateway, read-only.
-10. A Rucio credential per user.
-11. CMS data readable from the session.
+- `rucio-mcp` behind the gateway, read-only.
+- A Rucio credential per user, linked on the portal.
 
 ## What we run
 
@@ -26,7 +25,7 @@ Part A runs on a laptop, with nothing from UNL:
 1. Run `rucio-mcp` locally with the CMS preset (`--site cms`) against CMS Rucio, with my own credential.
 2. Give the agent [`task.md`](task.md) with one of the prompts in the benchmark folder.
 
-Part B repeats it through the gateway once items 9 and 10 exist.
+Part B repeats it through the gateway.
 
 ## Benchmark
 

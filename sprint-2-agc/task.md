@@ -1,5 +1,7 @@
-You are connected to my JupyterHub session at coffea-casa through the notebook tools. Work only through those tools. Read the `remote-notebook` skill first.
+You are connected to the gateway of the CMS analysis facility. Work only through its tools. Read the `remote-notebook` skill first.
+If a tool you need for a step does not exist or fails, stop at that step. Tell me which step it is, which service is missing and what you tried. Do not reach the facility any other way.
 
+0. Start my session at coffea.casa with this image, and wait until it is ready: `<image name>`
 1. In my session, make sure `~/cms-agentic-afs` exists (clone it with `--recurse-submodules` if not), then copy `external/agc_cms_with_llms/start_files/start_files_cms` to `~/sprint2`. Work in `~/sprint2`.
 2. Do the task in `~/cms-agentic-afs/external/agc_cms_with_llms/queries/implement_cms_agc.txt`. Read it from the session filesystem.
    The facility notes in `external/agc_cms_with_llms/agc_claude/env_notes.txt` apply.
