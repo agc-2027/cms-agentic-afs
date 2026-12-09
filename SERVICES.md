@@ -40,3 +40,22 @@ The CMS portal is https://mcp-portal.opendataaf-dev.flatiron.hollandhpc.org. Its
 - Sprint 4 is the only sprint that can run with no CMS deployment, against a local `rucio-mcp`.
 - Sprint 5 needs the batch row, and reads better with the files row.
 - Sprint 6 needs every row except ServiceX.
+
+## Checked in a session at coffea.casa
+
+From `_temp/run_all.sh` on 2026-12-09, image `hub.opensciencegrid.org/coffea-casa/cc-dask-combine-alma9:2026.12.01`.
+
+| What | Result |
+| --- | --- |
+| Analysis packages | uproot 5.7.7, awkward 2.14.0, hist 2.12.1, coffea 2026.11.0, dask 2026.8.0, cabinetry 0.6.0, pyhf 0.7.6, correctionlib 2.9.0, servicex 3.4.0, histserv 0.1.9 |
+| xgboost | not installed |
+| `jupyter-mcp-server`, `jupyter-mcp-tools` | not installed, so sprint 0 and the UChicago notebook tools cannot work with this image |
+| Another MCP server in the image | the server extension `jupyter_server_mcp` 0.3.0 is enabled; how it is reached and what it offers is not known |
+| AGC input over xrootd | the sprint 1 file opens, 1334428 events |
+| Sprint 1 reference | runs in 52 seconds, sum of weights equals the reference |
+| Dask | a scheduler answers at `tls://localhost:8786` with 0 workers; no worker came in 9 minutes, then the scheduler connection was lost |
+| HTCondor from the session | `condor_submit` works, pool of 503 slots, 237 unclaimed; jobs run as `cms-jovyan`, the same account name in every session |
+| Sprint 5 jobs as written | both held: the access point cannot read `transfer_input_files` from the session's home folder |
+| Rucio | the `rucio` client is installed; no configuration file and no grid proxy in the session |
+| ServiceX | client and `~/.servicex` present; no transform tried |
+| Other users in the environment | the session's environment variables list the Dask services of other users by name |

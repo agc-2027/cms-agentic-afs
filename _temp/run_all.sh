@@ -7,6 +7,11 @@
 # skip them with: SKIP_SLOW=1 bash _temp/run_all.sh
 set -u
 cd "$(dirname "$0")/.."
+if [ ! -f external/agc_cms_with_llms/cms_original_agc/validate_histograms.py ]; then
+    echo "The submodule is missing. Run this first, then start again:"
+    echo "    git submodule update --init"
+    exit 1
+fi
 mkdir -p _temp/output
 REPORT=_temp/output/report.txt
 : > "$REPORT"

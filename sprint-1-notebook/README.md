@@ -33,7 +33,8 @@ No Dask, no coffea, no ServiceX: only `uproot`, `awkward`, `hist` and `matplotli
 - [`reference/ht_4j1b.py`](reference/ht_4j1b.py): the reference implementation, a copy of the AGC selection and weight for this one histogram.
 - The expected histogram is `4j1b_ttbar` in the AGC reference for 1 file per sample.
 
-The reference script has not been run on the real file at UNL yet. Run it and the check before giving the task to an agent.
+The reference script ran on the real file at coffea.casa in 52 seconds: 1334428 events read, 12693 selected, sum of weights 23450.734, which equals the sum of the reference histogram.
+The bin-by-bin check has not been run on that output yet.
 
 ## Check
 

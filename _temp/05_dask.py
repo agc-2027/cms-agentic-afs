@@ -9,6 +9,7 @@ Sends 200 tiny tasks and waits at most 5 minutes for them.
 """
 
 import socket
+import subprocess
 import time
 
 from dask.distributed import Client, wait
@@ -48,6 +49,9 @@ try:
     print(f"200 tasks done in {time.time() - start:.0f} seconds, sum = {total} (expected 20100)")
 except Exception as error:
     print(f"tasks not done after {time.time() - start:.0f} seconds: {type(error).__name__}: {error}")
+    client.cancel(futures)
+    print("batch queue of this session, where the Dask workers run as jobs:")
+    print(subprocess.run(["condor_q", "-nobatch"], capture_output=True, text=True).stdout[-3000:])
 print("workers after the work:", len(client.scheduler_info()["workers"]))
 if cluster is not None:
     client.close()
