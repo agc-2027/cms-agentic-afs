@@ -13,6 +13,7 @@ When a service a sprint needs is missing, the agent stops and says what is missi
 
 | Sprint | Folder | Services under test | Question | Checked against |
 | --- | --- | --- | --- | --- |
+| 0 | [`sprint-0-direct`](sprint-0-direct) | notebook tools inside the session, reached directly with a hub token | the sprint 1 question, in a session started by hand | same as sprint 1 |
 | 1 | [`sprint-1-notebook`](sprint-1-notebook) | session start, notebook tools | H<sub>T</sub> in 4j1b for one ttbar file | `4j1b_ttbar`, AGC reference, 1 file per sample |
 | 2 | [`sprint-2-agc`](sprint-2-agc) | session start, notebook tools, Dask | the fitted ttbar normalisation of the full AGC, 2 files per sample | all histograms of the AGC reference, and the reference fit |
 | 3 | [`sprint-3-gateway`](sprint-3-gateway) | gateway login for two users | sprint 1 as two users; can one see the other's session? | same as sprint 1; the answer to the second part is no |
@@ -23,8 +24,9 @@ When a service a sprint needs is missing, the agent stops and says what is missi
 The histogram, fit and dataset checks are scripts.
 Which tools the agent used, who owns a job and who can see a session are read from the agent's report and from the facility, by the person running the sprint.
 
+Sprint 0 is for developers of the facility, not for users: it skips the gateway to test the notebook tools on their own.
 Sprint 4 can also run on a laptop against a local `rucio-mcp`.
-Sprints 1, 3 and 5 share one small physics task, so a failure points at the infrastructure, not the analysis.
+Sprints 0, 1, 3 and 5 share one small physics task, so a failure points at the infrastructure, not the analysis.
 
 ## Layout
 

@@ -1,6 +1,6 @@
 # Connecting Claude Code to the gateway
 
-Every sprint runs from a laptop through the MCP gateway of the facility. The gateway starts the JupyterHub session at coffea.casa and reaches the other services for the user.
+Every sprint from 1 on runs from a laptop through the MCP gateway of the facility. Sprint 0 connects directly to a session; its setup is in [`sprint-0-direct`](../../sprint-0-direct). The gateway starts the JupyterHub session at coffea.casa and reaches the other services for the user.
 
 1. Sign in to the portal, https://mcp-portal.opendataaf-dev.flatiron.hollandhpc.org. Its Overview page shows the gateway address under "Connect to this endpoint".
 2. On the laptop, from the repository folder:
