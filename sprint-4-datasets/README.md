@@ -21,7 +21,7 @@ The answer is the 13 MiniAOD datasets of the 2015 CMS Open Data release that the
 
 ## What we run
 
-Part A can start now, on a laptop, with nothing from UNL:
+Part A runs on a laptop, with nothing from UNL:
 
 1. Run `rucio-mcp` locally with the CMS preset (`--site cms`) against CMS Rucio, with my own credential.
 2. Give the agent [`task.md`](task.md) with one of the prompts in the benchmark folder.
@@ -31,12 +31,11 @@ Part B repeats it through the gateway once items 9 and 10 exist.
 ## Benchmark
 
 [`benchmarks/cms/agc-cms-open-data-ttbar`](benchmarks/cms/agc-cms-open-data-ttbar) uses the layout of [agentic-data-lookup](https://github.com/agc-2027/agentic-data-lookup): `prompt<N>.txt` describe the analysis, `datasets.txt` lists the datasets used.
-`datasets.txt` was written from `nanoaod_inputs.json` of the AGC: each input file name carries a CMS Open Data record number, and the title of that record on opendata.cern.ch is the full CMS dataset name (`/PRIMARY/PROCESSED/MINIAODSIM`).
-The `benchmarks/cms` folder of agentic-data-lookup is empty today, so this can go upstream as the first CMS entry.
+`datasets.txt` holds the full CMS dataset name (`/PRIMARY/PROCESSED/MINIAODSIM`) of each CMS Open Data record the AGC inputs come from. The record numbers are in the input file names, and the names are the record titles on opendata.cern.ch.
 
 The check compares full names, so the same sample from another campaign or data tier counts as wrong.
 
-To find out in part A: whether CMS Rucio still knows these 2015 datasets. If it does not, that is a finding for the data lookup team, and the benchmark needs a second source such as the CMS Open Data portal.
+Not confirmed: that CMS Rucio still knows these 2015 datasets.
 
 ## Check
 

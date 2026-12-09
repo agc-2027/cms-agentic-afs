@@ -1,8 +1,7 @@
 # Sprint 2: the AGC, built from my laptop
 
-The same task Oksana's harness gives Claude on the facility, now done from a laptop through the notebook tools.
-The task, the skills and the start files are hers, unchanged, from [`external/agc_cms_with_llms`](https://github.com/oshadura/agc_cms_with_llms).
-What changes is where Claude runs and how it acts: on the laptop, through the session, with no shell on the facility.
+Claude on a laptop implements the full AGC ttbar analysis in my session, through the notebook tools, with no shell on the facility.
+The task, the skills and the start files come unchanged from [`external/agc_cms_with_llms`](https://github.com/oshadura/agc_cms_with_llms).
 
 ## Services under test
 
@@ -27,23 +26,23 @@ Sprint 1 must work first.
 1. Connect Claude Code to the session: [`common/mcp`](../common/mcp).
 2. Start `claude` from this folder, so it finds the skills in [`.claude/skills`](.claude/skills):
    - the five AGC skills (dataset retrieval, coffea processing, corrections and systematics, plotting, cabinetry), linked from the submodule,
-   - [`remote-notebook`](.claude/skills/remote-notebook/SKILL.md), new here: how to work through the notebook tools instead of a shell.
-3. Give the agent [`task.md`](task.md). It points to Oksana's full task, `queries/implement_cms_agc.txt`, with the run settings below.
+   - [`remote-notebook`](.claude/skills/remote-notebook/SKILL.md): how to work through the notebook tools instead of a shell.
+3. Give the agent [`task.md`](task.md). It points to the full task, `queries/implement_cms_agc.txt`, with the run settings below.
 
 | Setting | Value | Why |
 | --- | --- | --- |
 | `N_FILES_MAX_PER_SAMPLE` | 2 | 1 file breaks the fit (bad s-channel file, see the AGC repository) |
 | `USE_DASK` | True | the Dask cluster of the session |
-| `USE_SERVICEX` | False | transforms fail at UNL today |
-| `USE_INFERENCE` | False | xgboost missing today |
+| `USE_SERVICEX` | False | ServiceX transforms fail at UNL for these inputs |
+| `USE_INFERENCE` | False | xgboost is not installed |
 
-Smaller steps, if the full task is too much at first: Oksana's per-stage studies (`cms_agc_processor`, `cms_agc_statistics`, ...) give the agent all earlier stages done.
+Smaller steps, if the full task is too much: the per-stage studies of the harness (`cms_agc_processor`, `cms_agc_statistics`, ...) give the agent all earlier stages done.
 They use the same check.
 
 ## Reference
 
 - Histograms: the AGC reference for 2 files per sample.
-- Fit: `ttbar_norm` from the reference implementation at the same settings. Not recorded yet: the first person to run `cms_original_agc` with the settings above writes `poi_val` and `poi_err` into [`reference/fit_2_files.json`](reference/fit_2_files.json). Until then the fit check fails, and the sprint cannot be called done.
+- Fit: `ttbar_norm` from the reference implementation at the same settings. Not recorded yet: run `cms_original_agc` with the settings above and write `poi_val` and `poi_err` into [`reference/fit_2_files.json`](reference/fit_2_files.json). Until then the fit check fails.
 
 ## Check
 

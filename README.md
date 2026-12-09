@@ -3,12 +3,6 @@
 Runnable examples for each sprint of the CMS MCP gateway plan at coffea-casa (UNL).
 Each sprint folder holds the task to give an agent, the code to start from, a reference result and one command that says whether the sprint worked.
 
-The plan itself is in the talk "CMS MCP gateway" (AGC-2027 weekly, 08.12.2026).
-
-> **Status.** Shared work by Mohamed Aly and Oksana Shadura (AGC-2027).
-> The split "UNL builds / AGC-2027 does" in the talk describes who should own each item later.
-> Today both sides are covered by the two of us.
-
 ## Sprints
 
 Every sprint is one small challenge with the same four parts: the services under test, one question with a known answer, a task to give the agent, and a check that prints a verdict.
@@ -37,8 +31,7 @@ common/mcp/                  Claude Code configuration for a coffea-casa session
 sprint-N-*/README.md         what UNL provides, what we run, how to check
 sprint-N-*/task.md           the prompt to give the agent
 sprint-N-*/reference/        reference implementation and expected results (not for the agent to open)
-tests/                       tests of the check scripts
-external/agc_cms_with_llms   Oksana's AGC harness, pinned (skills, start files, reference histograms)
+external/agc_cms_with_llms   the AGC harness, pinned (skills, start files, reference histograms)
 ```
 
 ## Getting it
@@ -61,12 +54,6 @@ CHECK {"passed": true, "compared": 1, "failed": [], "reference": "histos_1_file_
 
 The comparison is `validate_histograms.py` from the AGC.
 It allows for one event migrating between neighbouring bins, and skips the contents of `pt_res_up`, which uses random smearing.
-
-## Tests
-
-```bash
-uv run --no-project --with pytest pytest tests
-```
 
 ## Credits
 

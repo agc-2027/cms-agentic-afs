@@ -16,7 +16,7 @@ The answer is the histogram `4j1b_ttbar` of the AGC reference for 1 file per sam
 
 ## What UNL provides
 
-1. A test image with `jupyter-mcp-server` and `jupyter-mcp-tools` (Oksana is adding these now).
+1. A test image with `jupyter-mcp-server` and `jupyter-mcp-tools`.
 2. The route to `/user/<name>/mcp` working from outside, including long streaming requests through the proxy.
 
 ## What we run
@@ -32,8 +32,7 @@ No Dask, no coffea, no ServiceX: only `uproot`, `awkward`, `hist` and `matplotli
 - [`reference/ht_4j1b.py`](reference/ht_4j1b.py): the reference implementation, a copy of the AGC selection and weight for this one histogram.
 - The expected histogram is `4j1b_ttbar` in the AGC reference for 1 file per sample.
 
-The reference script was tested against the AGC processor (coffea 2026.11) on a synthetic NanoAOD file: the two agree to 1e-15.
-It has not yet been run on the real file at UNL. That run is the first thing to do in this sprint.
+The reference script has not been run on the real file at UNL yet. Run it and the check before giving the task to an agent.
 
 ## Check
 

@@ -23,7 +23,7 @@ The answer has three parts: the datasets of sprint 4, the AGC reference histogra
 ## What we run
 
 1. Connect Claude to the gateway, with the notebook, Rucio and HTCondor tools.
-2. Skills: the AGC skills of sprint 2, and the [af-dask-histserv skill](https://gitlab.cern.ch/alheld/af-dask-histserv-skill/) by Alex Held, adapted to UNL.
+2. Skills: the AGC skills of sprint 2, and the [af-dask-histserv skill](https://gitlab.cern.ch/alheld/af-dask-histserv-skill/), adapted to UNL.
 3. Give the agent [`analysis_plan.md`](analysis_plan.md), and the files-per-sample setting to use.
 
 Start with 2 files per sample, then 20, then all.
@@ -46,7 +46,7 @@ python common/check_histograms.py --histos histograms.root --files-per-sample <N
 python sprint-2-agc/check_fit.py --results results.json --reference sprint-2-agc/reference/fit_<N>_files.json
 ```
 
-The fit check fails for any N with no recorded reference fit. Only the file for 2 files per sample exists today, and it holds no numbers yet (see sprint 2).
+The fit check fails for any N with no recorded reference fit. Only the file for 2 files per sample exists, and it holds no numbers yet (see sprint 2).
 
 ## Done when
 
