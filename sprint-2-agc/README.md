@@ -41,7 +41,7 @@ They use the same check.
 ## Reference
 
 - Histograms: the AGC reference for 2 files per sample.
-- Fit: `ttbar_norm` from the reference implementation at the same settings. Not recorded yet: run `cms_original_agc` with the settings above and write `poi_val` and `poi_err` into [`reference/fit_2_files.json`](reference/fit_2_files.json). Until then the fit check fails.
+- Fit: `ttbar_norm` from the reference implementation at the same settings, in [`reference/fit_2_files.json`](reference/fit_2_files.json): 0.948 ± 0.096, from `cms_original_agc` at the settings above. Its histograms pass the histogram check, so the inputs it read were complete.
 
 ## Check
 
