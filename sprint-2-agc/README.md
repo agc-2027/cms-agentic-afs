@@ -28,6 +28,10 @@ The answer is the full set of AGC reference histograms for 2 files per sample, a
    - [`remote-notebook`](.claude/skills/remote-notebook/SKILL.md): how to work through the notebook tools instead of a shell.
 3. Give the agent [`task.md`](task.md). It points to the full task, `queries/implement_cms_agc.txt`, with the run settings below.
 
+To measure what the skills add, run the same `task.md` without them: start `claude` from a folder with no `.claude/skills`.
+The task asks for the `remote-notebook` skill only if it is there, so the run does not stop at the first line.
+Check which skills a run loaded (the `Skill` calls in its transcript): in the first runs the agents loaded `remote-notebook` and none of the AGC skills.
+
 | Setting | Value | Why |
 | --- | --- | --- |
 | `N_FILES_MAX_PER_SAMPLE` | 2 | 1 file breaks the fit (bad s-channel file, see the AGC repository) |
